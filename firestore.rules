@@ -1,0 +1,57 @@
+rules_version = '2';
+// Tơ Hồng — quy định truy cập Firestore.
+// - Ai có link cũng GỬI được hồ sơ mới (chỉ tạo, không đọc/sửa/xoá), dữ liệu phải đúng khuôn.
+// - Chỉ tài khoản admin (UID trong Authentication → Users) được đọc, sửa, xoá hồ sơ và ghép đôi.
+// Thêm admin: thêm UID vào danh sách rồi deploy lại:  npx -y firebase-tools@15 deploy --only firestore:rules
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.uid in [
+        'DAN_UID_ADMIN_VAO_DAY'
+      ];
+    }
+
+    function str(d, k, max) { return d.get(k, '') is string && d.get(k, '').size() <= max; }
+    function oneOf(d, k, list) { return d.get(k, '') in list; }
+
+    function validNew(d) {
+      let y = request.time.year();
+      return d.keys().hasOnly(['name', 'gender', 'birthYear', 'city', 'height', 'job', 'education', 'marital',
+                               'goal', 'about', 'interests', 'seekGender', 'seekAgeMin', 'seekAgeMax', 'seekNear',
+                               'phone', 'facebook', 'contactTime', 'consent', 'status', 'createdAt'])
+        && d.keys().hasAll(['name', 'gender', 'birthYear', 'city', 'marital', 'goal', 'seekGender',
+                            'seekAgeMin', 'seekAgeMax', 'phone', 'consent', 'status', 'createdAt'])
+        && d.name is string && d.name.size() >= 2 && d.name.size() <= 60
+        && oneOf(d, 'gender', ['nam', 'nu'])
+        && d.birthYear is int && d.birthYear >= y - 80 && d.birthYear <= y - 18
+        && d.city is string && d.city.size() >= 1 && d.city.size() <= 40
+        && d.get('height', 0) is int && (d.get('height', 0) == 0 || (d.get('height', 0) >= 120 && d.get('height', 0) <= 220))
+        && str(d, 'job', 60)
+        && oneOf(d, 'education', ['', 'thpt', 'cao_dang', 'dai_hoc', 'sau_dai_hoc'])
+        && oneOf(d, 'marital', ['doc_than', 'da_ly_hon', 'ly_hon_co_con'])
+        && oneOf(d, 'goal', ['ket_ban', 'nghiem_tuc', 'ket_hon'])
+        && str(d, 'about', 800)
+        && d.get('interests', []) is list && d.get('interests', []).size() <= 8
+        && oneOf(d, 'seekGender', ['nam', 'nu', 'ca_hai'])
+        && d.seekAgeMin is int && d.seekAgeMax is int && d.seekAgeMin >= 18 && d.seekAgeMax <= 80 && d.seekAgeMin <= d.seekAgeMax
+        && d.get('seekNear', false) is bool
+        && d.phone is string && d.phone.matches('^[+]?[0-9]{9,15}$')
+        && str(d, 'facebook', 120)
+        && str(d, 'contactTime', 60)
+        && d.consent == true
+        && d.status == 'moi'
+        && d.createdAt == request.time;
+    }
+
+    match /profiles/{id} {
+      allow create: if validNew(request.resource.data);
+      allow read, update, delete: if isAdmin();
+    }
+    match /matches/{id} {
+      allow read, write: if isAdmin();
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

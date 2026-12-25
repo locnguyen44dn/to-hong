@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tơ Hồng — Đăng ký hẹn hò</title>
+<meta name="description" content="Gửi hồ sơ để ban mai mối Tơ Hồng giới thiệu người phù hợp với bạn.">
+<meta name="theme-color" content="#b3203f">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .hero { background: var(--rose); color: var(--rose-ink); padding: 32px 16px 120px }
+  .hero .in { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 24px; align-items: center }
+  .hero p { font-size: 18px; max-width: 34ch; margin-top: 14px; opacity: .92 }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; margin-bottom: 28px }
+  .brand svg { width: 30px; height: 30px }
+  .art { width: 100%; max-width: 420px; justify-self: end }
+  main { max-width: 1080px; margin: -96px auto 0; padding: 0 16px 48px; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start }
+  .card { background: var(--panel); border-radius: 20px; padding: clamp(20px, 4vw, 36px); box-shadow: 0 18px 50px -20px rgb(80 10 25 / .35) }
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 26px }
+  .steps div { font-size: 13px; color: var(--mute); font-weight: 600 }
+  .steps div::before { content: ''; display: block; height: 6px; border-radius: 3px; background: var(--line); margin-bottom: 8px }
+  .steps .on { color: var(--ink) }
+  .steps .on::before { background: var(--rose) }
+  fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 20px }
+  legend { font-size: 26px; font-weight: 800; margin-bottom: 4px; padding: 0 }
+  .nav { display: flex; gap: 12px; justify-content: space-between; margin-top: 28px; flex-wrap: wrap }
+  .nav .btn.main { margin-left: auto; min-width: 160px }
+  .range { display: flex; align-items: center; gap: 10px }
+  .range input { max-width: 110px }
+  .count { font-weight: 500; color: var(--mute); font-size: 14px }
+  .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden }
+  aside { display: grid; gap: 18px; padding-top: 112px }
+  aside ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; counter-reset: s }
+  aside li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; counter-increment: s }
+  aside li::before { content: counter(s); width: 36px; height: 36px; border-radius: 50%; background: var(--rose); color: #fff; display: grid; place-items: center; font-weight: 700 }
+  aside li b { display: block }
+  .note { background: var(--soft); border-radius: var(--r); padding: 16px; font-size: 14px }
+  .done { text-align: center; display: grid; gap: 14px; justify-items: center; padding: 24px 0 }
+  .done svg { width: 120px }
+  .formerr { background: color-mix(in srgb, var(--bad) 12%, transparent); color: var(--bad); padding: 12px 14px; border-radius: 10px; font-weight: 500 }
+  footer { text-align: center; padding: 0 16px 32px; color: var(--mute); font-size: 13px }
+  @media (max-width: 860px) {
+    .hero { padding-bottom: 104px }
+    .hero .in { grid-template-columns: minmax(0, 1fr) 150px }
+    .hero p { font-size: 16px }
+    main { grid-template-columns: minmax(0, 1fr) }
+    aside { padding-top: 0 }
+  }
+  @media (max-width: 480px) { .hero .in { grid-template-columns: minmax(0, 1fr) 104px } .brand { margin-bottom: 18px } }
+</style>
+</head>
+<body>
+<div class="banner" id="demoBanner" hidden>Chế độ thử: chưa nối Firebase, hồ sơ chỉ lưu trong trình duyệt này.</div>
+<header class="hero">
+  <div class="in">
+    <div>
+      <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27s-11-6.6-11-14a6 6 0 0 1 11-3.3A6 6 0 0 1 27 13c0 7.4-11 14-11 14z" fill="#fff"/><path d="M4 22c6-2 9 4 14 1s4-8 10-7" stroke="#f2b134" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Tơ Hồng</div>
+      <h1>Để ông Tơ bà Nguyệt se duyên cho bạn</h1>
+      <p>Điền hồ sơ trong khoảng 3 phút. Ban mai mối sẽ gọi xác nhận và giới thiệu người hợp với bạn.</p>
+    </div>
+    <svg class="art" viewBox="0 0 400 300" role="img" aria-label="Hai người được nối bằng sợi chỉ hồng">
+      <circle cx="200" cy="150" r="128" fill="#fff" opacity=".1"/>
+      <g fill="#fbe3e7">
+        <circle cx="92" cy="96" r="30"/><path d="M48 250c0-62 20-106 44-106s44 44 44 106z"/>
+        <circle cx="308" cy="96" r="30"/><path d="M264 250c0-62 20-106 44-106s44 44 44 106z"/>
+      </g>
+      <path d="M40 72c10-34 50-44 74-22-18-4-46 0-74 22z" fill="#5a1222"/>
+      <path d="M280 84c-4-36 46-56 66-22 8 14 6 40-6 56 2-22-8-34-22-38-14 6-28 6-38 4z" fill="#5a1222"/>
+      <path d="M126 196c34 8 40-44 74-44s40 52 74 44" fill="none" stroke="#f2b134" stroke-width="5" stroke-linecap="round"/>
+      <path d="M200 176s-26-15-26-32a14 14 0 0 1 26-7 14 14 0 0 1 26 7c0 17-26 32-26 32z" fill="#f2b134"/>
+      <circle cx="126" cy="196" r="7" fill="#fbe3e7"/><circle cx="274" cy="196" r="7" fill="#fbe3e7"/>
+    </svg>
+  </div>
+</header>
+
+<main>
+  <section class="card" aria-live="polite">
+    <form id="f" novalidate>
+      <div class="steps" id="steps"><div class="on">1. Về bạn</div><div>2. Bạn tìm ai</div><div>3. Liên hệ</div></div>
+
+      <fieldset data-step="0">
+        <legend>Về bạn</legend>
+        <label class="field"><span>Họ và tên</span><input id="name" name="name" autocomplete="name" maxlength="60" placeholder="Nguyễn Văn An"></label>
+        <div class="field" data-for="gender"><span class="label">Giới tính</span>
+          <div class="pills"><label><input type="radio" id="g-nam" name="gender" value="nam"><span>Nam</span></label><label><input type="radio" id="g-nu" name="gender" value="nu"><span>Nữ</span></label></div>
+        </div>
+        <div class="grid2">
+          <label class="field"><span>Năm sinh</span><input id="birthYear" name="birthYear" inputmode="numeric" maxlength="4" placeholder="1996"></label>
+          <label class="field"><span>Nơi đang sống</span><select id="city" name="city"><option value="">Chọn tỉnh / thành</option></select></label>
+          <label class="field"><span>Chiều cao (cm)</span><input id="height" name="height" inputmode="numeric" maxlength="3" placeholder="Không bắt buộc"></label>
+          <label class="field"><span>Nghề nghiệp</span><input id="job" name="job" maxlength="60" placeholder="Kế toán, giáo viên…"></label>
+          <label class="field"><span>Học vấn</span><select id="education" name="education"><option value="">Không muốn nêu</option></select></label>
+          <label class="field"><span>Tình trạng hôn nhân</span><select id="marital" name="marital"><option value="">Chọn</option></select></label>
+        </div>
+        <label class="field"><span>Giới thiệu ngắn về bạn <span class="count" id="aboutCount"></span></span>
+          <textarea id="about" name="about" maxlength="800" placeholder="Tính cách, lối sống, điều bạn trân trọng ở một người…"></textarea></label>
+      </fieldset>
+
+      <fieldset data-step="1" hidden>
+        <legend>Bạn đang tìm ai?</legend>
+        <div class="field" data-for="seekGender"><span class="label">Bạn muốn gặp</span>
+          <div class="pills"><label><input type="radio" id="s-nam" name="seekGender" value="nam"><span>Nam</span></label><label><input type="radio" id="s-nu" name="seekGender" value="nu"><span>Nữ</span></label><label><input type="radio" id="s-ca" name="seekGender" value="ca_hai"><span>Cả hai</span></label></div>
+        </div>
+        <div class="field" data-for="seekAge"><span class="label">Độ tuổi mong muốn</span>
+          <div class="range"><input id="seekAgeMin" name="seekAgeMin" inputmode="numeric" maxlength="2" aria-label="Từ tuổi" placeholder="25"><span>đến</span><input id="seekAgeMax" name="seekAgeMax" inputmode="numeric" maxlength="2" aria-label="Đến tuổi" placeholder="35"><span>tuổi</span></div>
+        </div>
+        <label class="check"><input type="checkbox" id="seekNear" name="seekNear"><span>Ưu tiên người ở cùng tỉnh / thành với tôi</span></label>
+        <div class="field" data-for="goal"><span class="label">Mục tiêu của bạn</span><div class="pills" id="goals"></div></div>
+        <div class="field" data-for="interests"><span class="label">Sở thích <span class="count">(tối đa 8)</span></span><div class="pills" id="interests"></div></div>
+      </fieldset>
+
+      <fieldset data-step="2" hidden>
+        <legend>Liên hệ</legend>
+        <label class="field"><span>Số điện thoại / Zalo</span><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="20" placeholder="0901 234 567"><small>Chỉ ban mai mối thấy số này, không đưa cho người khác khi bạn chưa đồng ý.</small></label>
+        <label class="field"><span>Facebook <span class="count">(không bắt buộc)</span></span><input id="facebook" name="facebook" maxlength="120" placeholder="facebook.com/ten-cua-ban"></label>
+        <label class="field"><span>Thời gian tiện gọi <span class="count">(không bắt buộc)</span></span><input id="contactTime" name="contactTime" maxlength="60" placeholder="Tối sau 19h, cuối tuần…"></label>
+        <label class="trap" aria-hidden="true">Website<input id="website" name="website" tabindex="-1" autocomplete="off"></label>
+        <label class="check" data-for="consent"><input type="checkbox" id="consent" name="consent"><span>Tôi đồng ý để ban mai mối Tơ Hồng lưu thông tin này, gọi điện xác nhận và giới thiệu tôi với người phù hợp. Tôi có thể yêu cầu xoá hồ sơ bất cứ lúc nào.</span></label>
+      </fieldset>
+
+      <p class="formerr" id="formErr" hidden></p>
+      <div class="nav">
+        <button type="button" class="btn" id="back" hidden>Quay lại</button>
+        <button type="submit" class="btn main" id="next">Tiếp tục</button>
+      </div>
+    </form>
+
+    <div class="done" id="done" hidden>
+      <svg viewBox="0 0 120 100" aria-hidden="true"><path d="M60 92S10 62 10 30a24 24 0 0 1 50-12 24 24 0 0 1 50 12c0 32-50 62-50 62z" fill="var(--rose)"/><path d="M38 48l15 15 30-30" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2 id="doneTitle">Đã nhận hồ sơ</h2>
+      <p class="mute" id="doneText"></p>
+      <button type="button" class="btn" id="again">Đăng ký thêm cho người khác</button>
+    </div>
+  </section>
+
+  <aside>
+    <h2>Cách Tơ Hồng làm việc</h2>
+    <ol>
+      <li><span><b>Bạn gửi hồ sơ</b><span class="mute small">Thông tin cơ bản và người bạn muốn gặp.</span></span></li>
+      <li><span><b>Ban mai mối gọi xác nhận</b><span class="mute small">Trò chuyện ngắn để hiểu bạn hơn.</span></span></li>
+      <li><span><b>Giới thiệu người hợp</b><span class="mute small">Chỉ trao số liên lạc khi cả hai cùng đồng ý.</span></span></li>
+    </ol>
+    <div class="note"><b>Thông tin của bạn</b><br>Hồ sơ không hiển thị công khai. Chỉ ban mai mối đăng nhập mới xem được. Muốn xoá hồ sơ, báo ban mai mối khi được gọi.</div>
+  </aside>
+</main>
+<footer>© 2026 Tơ Hồng</footer>
+<script type="module" src="form.js"></script>
+</body>
+</html>

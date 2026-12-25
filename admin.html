@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tơ Hồng — Ban mai mối</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#b3203f">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .top { background: var(--rose); color: #fff; padding: 14px 16px 0 }
+  .top .in, .wrap { max-width: 1240px; margin: 0 auto }
+  .row1 { display: flex; align-items: center; gap: 12px; flex-wrap: wrap }
+  .row1 b { font-size: 20px; margin-right: auto }
+  .top .btn { background: transparent; color: #fff; border-color: rgb(255 255 255 / .5) }
+  .stats { display: flex; gap: 28px; flex-wrap: wrap; padding: 18px 0 }
+  .stats div { font-size: 14px; opacity: .9 }
+  .stats b { display: block; font-size: 30px; line-height: 1; opacity: 1 }
+  .tabs { display: flex; gap: 4px }
+  .tabs button { background: none; border: 0; color: #fff; padding: 12px 18px; min-height: 44px; font-weight: 600; border-radius: 12px 12px 0 0; cursor: pointer; opacity: .85 }
+  .tabs button[aria-selected=true] { background: var(--bg); color: var(--ink); opacity: 1 }
+  .wrap { padding: 20px 16px 48px }
+  .filters { display: grid; grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr)) minmax(0, 1.2fr); gap: 10px; margin-bottom: 16px }
+  .filters .range { display: flex; gap: 6px; align-items: center }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 20px; align-items: start }
+  .list { display: grid; gap: 8px }
+  .item { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; border-radius: var(--r); background: var(--panel); border: 1.5px solid transparent; cursor: pointer; text-align: left; width: 100% }
+  .item:hover { border-color: var(--line) }
+  .item[aria-current=true] { border-color: var(--rose) }
+  .av { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #fff; background: var(--rose) }
+  .av.nam { background: #2f6fb0 }
+  .item .sub { color: var(--mute); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+  .tag { font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--soft); white-space: nowrap }
+  .tag.moi { background: var(--gold); color: #2a1117 }
+  .tag.da_co_doi, .tag.thanh_doi { background: color-mix(in srgb, var(--ok) 18%, transparent); color: var(--ok) }
+  .tag.tam_an, .tag.khong_hop { opacity: .6 }
+  .detail { background: var(--panel); border-radius: 20px; padding: 24px; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; display: grid; gap: 20px }
+  .detail header { display: flex; gap: 14px; align-items: center }
+  .detail header .av { width: 56px; height: 56px; font-size: 22px }
+  dl { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 8px 12px; margin: 0; font-size: 15px }
+  dt { color: var(--mute) }
+  dd { margin: 0; overflow-wrap: anywhere }
+  .about { white-space: pre-wrap; background: var(--soft); border-radius: var(--r); padding: 14px; font-size: 15px }
+  .acts { display: flex; gap: 8px; flex-wrap: wrap }
+  .sug { display: grid; gap: 8px }
+  .sg { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 12px; border: 1.5px solid var(--line); border-radius: var(--r) }
+  .sg .why { grid-column: 1 / -1; font-size: 13px; color: var(--mute) }
+  .bar { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden }
+  .bar i { display: block; height: 100%; background: var(--rose) }
+  .empty { padding: 40px 16px; text-align: center; color: var(--mute) }
+  .back { display: none }
+  .mrow { display: grid; grid-template-columns: minmax(0, 1.6fr) 70px minmax(0, 1fr) minmax(0, 1.6fr) auto; gap: 12px; align-items: center; background: var(--panel); border-radius: var(--r); padding: 12px 14px }
+  .mrow .pair { font-weight: 600 }
+  .mrow .pair button { background: none; border: 0; padding: 0; font-weight: 600; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px }
+  .score { font-size: 22px; font-weight: 800; color: var(--rose) }
+  .login { min-height: 100vh; display: grid; place-items: center; padding: 16px; background: var(--rose) }
+  .login form { background: var(--panel); border-radius: 20px; padding: 32px; width: min(100%, 400px); display: grid; gap: 16px }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: 12px; font-weight: 500; z-index: 9 }
+  @media (max-width: 1000px) { .filters { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)) } }
+  @media (max-width: 860px) {
+    .split { grid-template-columns: minmax(0, 1fr) }
+    .detail { position: fixed; inset: 0; border-radius: 0; max-height: none; z-index: 5 }
+    .back { display: inline-flex }
+    .mrow { grid-template-columns: minmax(0, 1fr) auto }
+    .mrow .note, .mrow select { grid-column: 1 / -1 }
+  }
+  @media (max-width: 480px) { dl { grid-template-columns: minmax(0, 1fr) } dd { margin-bottom: 6px } }
+</style>
+</head>
+<body>
+<div class="banner" id="demoBanner" hidden>Chế độ thử: chưa nối Firebase, dữ liệu chỉ có trên trình duyệt này. <button class="btn sm" id="seed" type="button">Thêm 12 hồ sơ mẫu</button></div>
+
+<div class="login" id="login" hidden>
+  <form id="lf">
+    <h2>Ban mai mối đăng nhập</h2>
+    <label class="field"><span>Email</span><input id="email" type="email" autocomplete="username"></label>
+    <label class="field"><span>Mật khẩu</span><input id="pw" type="password" autocomplete="current-password"></label>
+    <p class="err" id="lerr" hidden></p>
+    <button class="btn main" id="lbtn">Đăng nhập</button>
+    <a class="small mute" href="./">← Về trang đăng ký</a>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header class="top">
+    <div class="in">
+      <div class="row1"><b>Tơ Hồng · Ban mai mối</b><span class="small" id="who"></span><button class="btn sm" id="out">Đăng xuất</button></div>
+      <div class="stats" id="stats"></div>
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tab-ho-so" aria-selected="true">Hồ sơ</button>
+        <button role="tab" id="tab-ghep-doi" aria-selected="false">Ghép đôi</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap" id="viewProfiles">
+    <div class="filters">
+      <input id="q" type="search" placeholder="Tìm tên, số điện thoại, nghề…" aria-label="Tìm">
+      <select id="fGender" aria-label="Giới tính"><option value="">Mọi giới tính</option></select>
+      <select id="fStatus" aria-label="Trạng thái"><option value="">Mọi trạng thái</option></select>
+      <select id="fCity" aria-label="Nơi sống"><option value="">Mọi nơi</option></select>
+      <select id="fGoal" aria-label="Mục tiêu"><option value="">Mọi mục tiêu</option></select>
+      <div class="range"><input id="fMin" inputmode="numeric" placeholder="Tuổi từ" aria-label="Tuổi từ"><input id="fMax" inputmode="numeric" placeholder="đến" aria-label="Tuổi đến"></div>
+    </div>
+    <div class="split">
+      <div><p class="small mute" id="count"></p><div class="list" id="list"></div></div>
+      <section class="detail" id="detail" hidden></section>
+    </div>
+  </div>
+
+  <div class="wrap" id="viewMatches" hidden>
+    <div class="list" id="mlist"></div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script type="module" src="admin.js"></script>
+</body>
+</html>
